@@ -6,12 +6,12 @@ a { color:inherit; }
 img { max-width:100%; display:block; }
 .wrap { max-width:1120px; margin:0 auto; padding:0 20px; }
 header.top { position:sticky; top:0; z-index:10; background:rgba(28,15,43,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--plum3); }
-header.top .wrap { display:flex; align-items:center; justify-content:space-between; height:68px; gap:16px; }
+header.top .wrap { display:flex; flex-wrap:nowrap; align-items:center; justify-content:space-between; height:68px; gap:16px; }
 header.top .logo img { height:38px; width:auto; }
 nav { display:flex; gap:22px; font-weight:600; font-size:15px; }
 nav a { text-decoration:none; color:var(--mute); }
 nav a:hover, nav a:focus-visible { color:var(--gold); }
-.btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:12px 22px; border-radius:14px; font-weight:700; text-decoration:none; border:0; cursor:pointer; font:inherit; font-weight:700; }
+.btn { white-space:nowrap; display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:12px 22px; border-radius:14px; font-weight:700; text-decoration:none; border:0; cursor:pointer; font:inherit; font-weight:700; }
 .btn.gold { background:var(--gold); color:var(--plum); }
 .btn.line { border:1.5px solid var(--plum3); color:var(--cream); }
 .btn.wa { background:#25D366; color:#fff; }
@@ -30,7 +30,7 @@ section p.sub { color:var(--mute); margin:0 0 28px; max-width:60ch; }
 .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; }
 .card { background:var(--plum2); border:1px solid var(--plum3); border-radius:22px; overflow:hidden; display:flex; flex-direction:column; }
 .card .pic { aspect-ratio:16/10; background:var(--plum3) center/cover no-repeat; display:flex; align-items:center; justify-content:center; color:var(--mute); font-weight:600; }
-.card .pic.flat { background-image:linear-gradient(135deg,#2A1A3F,#3A2A52); }
+.card .pic.flat { background-image:linear-gradient(135deg, #2A1A3F 0%, #2C1C42 20%, #301F47 40%, #35254D 70%, #3A2A52 100%); }
 .card .body { padding:22px; display:flex; flex-direction:column; gap:10px; flex:1; }
 .card .kicker { color:var(--gold); font-weight:700; font-size:13px; letter-spacing:2px; text-transform:uppercase; }
 .card h3 { margin:0; font-size:24px; }
@@ -51,7 +51,7 @@ footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:
 .hide { display:none !important; }
 /* booking page */
 .bookpage header.top { position:static; }
-.frame { width:100%; border:0; display:block; min-height:calc(100vh - 69px); background:var(--plum); }
+.frame { width:100%; border:0; display:block; min-height:calc(100vh - 69px); min-height:calc(100svh - 69px); background:var(--plum); }
 @media (max-width:640px) {
   nav { display:none; }
   header.top .logo img { height:32px; }
