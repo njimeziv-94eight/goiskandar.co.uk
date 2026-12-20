@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+{% include head.html %}
+</head>
+<body class="bookpage">
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="GoIskandar home"><img src="/assets/logo-horizontal.png" alt="Iskandar Travel & Tours UK" width="157" height="38"></a>
+    <a class="btn wa hide" data-wa="{{ page.whatsapp_text | default: 'Hi, I have a question about a stay' | escape }}" href="#">WhatsApp us</a>
+  </div>
+</header>
+<h1 class="sr-only">{{ page.title }}, {{ page.city }}</h1>
+<iframe id="bookframe" class="frame" data-src="{{ page.booking_url }}" title="Book {{ page.title | escape }}" allow="clipboard-write"></iframe>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# GoIskandar site settings. GitHub Pages builds this site with Jekyll.
+title: GoIskandar
+url: https://goiskandar.co.uk
+lang: en-GB
+css_version: "2026-12-20b"
+exclude:
+  - README.md
+
+# Each stay is one file in _stays/ and gets its own page at /stays/<file-name>/
+collections:
+  stays:
+    output: true
+    permalink: /stays/:name/
+
+defaults:
+  - scope:
+      type: stays
+    values:
+      layout: stay

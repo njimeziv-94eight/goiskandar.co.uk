@@ -1,0 +1,21 @@
+{%- assign s = include.stay -%}
+<article class="card" data-kind="stay" data-city="{{ s.city | escape }}">
+  {%- if s.photo %}
+  <div class="pic" style="background-image:url('{{ s.photo }}')" role="img" aria-label="{{ s.photo_alt | default: s.title | escape }}"></div>
+  {%- else %}
+  <div class="pic flat">Photos coming soon</div>
+  {%- endif %}
+  <div class="body">
+    <div class="kicker">Stay · {{ s.city }}{% if s.area %} · {{ s.area }}{% endif %}</div>
+    <h3><a class="cardlink" href="{{ s.url }}">{{ s.title }}</a></h3>
+    <p>{{ s.summary }}</p>
+    <div class="chips">{% for c in s.chips %}<span class="chip">{{ c }}</span>{% endfor %}</div>
+    {%- if s.price_from %}
+    <p class="price">From <b>£{{ s.price_from }}</b> a night</p>
+    {%- endif %}
+    <div class="actions">
+      <a class="btn gold" href="{{ s.url }}">Check dates and book</a>
+      <a class="btn wa hide" data-wa="{{ s.whatsapp_text | default: 'Hi, I have a question about a stay' | escape }}" href="#">WhatsApp us</a>
+    </div>
+  </div>
+</article>

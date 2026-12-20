@@ -1,0 +1,22 @@
+{%- assign c = include.car -%}
+<article class="card" data-kind="car" data-city="{{ c.city | escape }}">
+  {%- if c.photo %}
+  <div class="pic" style="background-image:url('{{ c.photo }}');background-position:{{ c.photo_position | default: 'center' }}" role="img" aria-label="{{ c.photo_alt | default: c.name | escape }}"></div>
+  {%- else %}
+  <div class="pic flat">Photos coming soon</div>
+  {%- endif %}
+  <div class="body">
+    <div class="kicker">Car · {{ c.city }}{% if c.area %} · {{ c.area }}{% endif %}</div>
+    <h3>{{ c.name }}</h3>
+    <p>{{ c.summary }}</p>
+    <div class="chips">{% for t in c.chips %}<span class="chip">{{ t }}</span>{% endfor %}</div>
+    <div class="actions">
+      {%- if c.turo_url and c.turo_url != "" %}
+      <a class="btn gold" href="{{ c.turo_url }}" target="_blank" rel="noopener">Book on Turo</a>
+      {%- else %}
+      <a class="btn gold" data-email="{{ c.name }} hire enquiry" href="mailto:stay@goiskandar.co.uk">Ask about dates</a>
+      {%- endif %}
+      <a class="btn wa hide" data-wa="Hi, I'd like to hire the {{ c.name | escape }}" href="#">WhatsApp us</a>
+    </div>
+  </div>
+</article>
