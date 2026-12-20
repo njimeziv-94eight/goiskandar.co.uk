@@ -94,6 +94,15 @@ footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:
 .card h3 a.cardlink { text-decoration:none; }
 .card h3 a.cardlink:hover { text-decoration:underline; text-underline-offset:4px; }
 .empty { color:var(--mute); margin:8px 0 0; }
+.legal { padding:40px 0 24px; }
+.legal .wrap { max-width:760px; }
+.legal h1 { font-size:clamp(32px,5vw,48px); line-height:1.05; letter-spacing:-1px; margin:0 0 6px; }
+.legal .updated { color:var(--mute); font-size:14px; font-weight:500; margin:0 0 24px; }
+.legal h2 { font-size:22px; margin:32px 0 8px; }
+.legal p, .legal li { color:var(--cream); max-width:68ch; }
+.legal ul { padding-left:20px; margin:0 0 12px; }
+.legal li { margin:0 0 8px; }
+.legal a { color:var(--gold); text-underline-offset:3px; }
 /* booking page: svh so the frame does not jump when the mobile toolbar moves */
 .bookpage header.top { position:static; }
 .frame { width:100%; border:0; display:block; min-height:calc(100vh - 68px); min-height:calc(100svh - 68px); background:var(--plum); }
