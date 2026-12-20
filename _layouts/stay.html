@@ -2,6 +2,8 @@
 <html lang="en-GB">
 <head>
 {% include head.html %}
+<link rel="preconnect" href="https://script.google.com">
+<link rel="dns-prefetch" href="https://script.googleusercontent.com">
 </head>
 <body class="bookpage">
 <header class="top">
@@ -11,6 +13,23 @@
   </div>
 </header>
 <h1 class="sr-only">{{ page.title }}, {{ page.city }}</h1>
-<iframe id="bookframe" class="frame" data-src="{{ page.booking_url }}" title="Book {{ page.title | escape }}" allow="clipboard-write"></iframe>
+<div class="framewrap">
+  <div class="loading" id="bookloading">
+    <div class="wrap">
+      <p class="lt">{{ page.title }}</p>
+      <p class="ls">{{ page.summary }}</p>
+      <div class="chips">{% for c in page.chips %}<span class="chip">{{ c }}</span>{% endfor %}</div>
+      <div class="lgrid">
+        <div class="lpic" aria-hidden="true"></div>
+        <div class="lcard">
+          <span class="lbar w60" aria-hidden="true"></span><span class="lbar" aria-hidden="true"></span><span class="lbar" aria-hidden="true"></span><span class="lbar w40" aria-hidden="true"></span>
+          <p class="lmsg" role="status">Loading live prices and availability…</p>
+          <p class="lslow" id="bookslow" hidden>This is taking longer than usual. Email <a data-email="Booking {{ page.title | escape }}" href="mailto:stay@goiskandar.co.uk"></a> and we'll book you in. <a class="hide" data-wa="{{ page.whatsapp_text | default: 'Hi, I have a question about a stay' | escape }}" href="#">Or message us on WhatsApp.</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <iframe id="bookframe" class="frame" src="{{ page.booking_url }}?embed=1" data-src="{{ page.booking_url }}" title="Book {{ page.title | escape }}" allow="clipboard-write"></iframe>
+</div>
 </body>
 </html>

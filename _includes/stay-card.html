@@ -1,5 +1,5 @@
 {%- assign s = include.stay -%}
-<article class="card" data-kind="stay" data-city="{{ s.city | escape }}">
+<article class="card" data-kind="stay" data-city="{{ s.city | escape }}"{% if s.booking_url %} data-booking="{{ s.booking_url }}"{% endif %}>
   {%- if s.photo %}
   <div class="pic" style="background-image:url('{{ s.photo }}')" role="img" aria-label="{{ s.photo_alt | default: s.title | escape }}"></div>
   {%- else %}

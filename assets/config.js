@@ -40,6 +40,24 @@ window.GOISKANDAR = {
     fromHash();
   }
 
+  // Wakes each stay's booking app in the background on the homepage, so its page opens faster.
+  // Google's booking app can take several seconds to start when nobody has used it for a while.
+  function warmBooking() {
+    var urls = [].slice.call(document.querySelectorAll("[data-booking]")).map(function (e) { return e.getAttribute("data-booking"); })
+      .filter(function (u, i, a) { return u && a.indexOf(u) === i; });
+    if (!urls.length || !window.fetch) return;
+    var go = function () { urls.forEach(function (u) { fetch(u + "?embed=1", { mode: "no-cors", credentials: "omit" }).catch(function () {}); }); };
+    if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 3000 }); else setTimeout(go, 1500);
+    // Also fetch the stay page itself as soon as someone shows interest in it.
+    [].slice.call(document.querySelectorAll("[data-booking] a[href^='/stays/']")).forEach(function (a) {
+      var pre = function () {
+        if (a.dataset.pre) return; a.dataset.pre = "1";
+        var l = document.createElement("link"); l.rel = "prefetch"; l.href = a.getAttribute("href"); document.head.appendChild(l);
+      };
+      a.addEventListener("pointerenter", pre); a.addEventListener("touchstart", pre, { passive: true }); a.addEventListener("focus", pre);
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll("[data-wa]").forEach(function (a) {
       var link = wa(a.getAttribute("data-wa"));
@@ -50,7 +68,15 @@ window.GOISKANDAR = {
       if (!a.textContent.trim()) a.textContent = c.email;
     });
     var f = document.getElementById("bookframe");
-    if (f) f.src = (f.getAttribute("data-src") || c.bookingApp) + "?embed=1";
+    if (f) {
+      if (!f.getAttribute("src")) f.src = (f.getAttribute("data-src") || c.bookingApp) + "?embed=1";
+      var ld = document.getElementById("bookloading");
+      var done = function () { if (ld) ld.classList.add("gone"); };
+      f.addEventListener("load", done);
+      setTimeout(function () { var s = document.getElementById("bookslow"); if (s && ld && !ld.classList.contains("gone")) s.hidden = false; }, 8000);
+      setTimeout(done, 30000); // never leave the skeleton over a form that has loaded without telling us
+    }
+    warmBooking();
     setupFilters();
     var y = document.getElementById("year"); if (y) y.textContent = new Date().getFullYear();
   });
