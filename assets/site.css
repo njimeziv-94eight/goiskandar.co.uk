@@ -88,7 +88,8 @@ footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:
 .listings { position:relative; }
 .anchor { position:absolute; top:0; }
 .filters { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 20px; }
-.filter { font:inherit; font-size:14px; font-weight:600; color:var(--cream); background:var(--plum2); border:0; border-radius:99px; min-height:40px; padding:8px 16px; cursor:pointer; white-space:nowrap; }
+.filter { font:inherit; font-size:14px; font-weight:600; color:var(--cream); background:var(--plum2); border:0; border-radius:99px; min-height:40px; padding:8px 16px 8px 12px; display:inline-flex; align-items:center; gap:6px; cursor:pointer; white-space:nowrap; }
+.filter .ico { width:18px; height:18px; flex:none; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; } /* Lucide icons (ISC) */
 .filter:hover { background:var(--plum3); }
 .filter[aria-pressed="true"] { background:var(--gold); color:var(--plum); }
 .card h3 a.cardlink { text-decoration:none; }
