@@ -6,12 +6,7 @@
 <link rel="dns-prefetch" href="https://script.googleusercontent.com">
 </head>
 <body class="bookpage">
-<header class="top">
-  <div class="wrap">
-    <a class="logo" href="/" aria-label="GoIskandar home"><img src="/assets/logo-horizontal.png" alt="Iskandar Travel & Tours UK" width="157" height="38"></a>
-    <a class="btn wa hide" data-wa="{{ page.whatsapp_text | default: 'Hi, I have a question about a stay' | escape }}" href="#">WhatsApp us</a>
-  </div>
-</header>
+{% include header.html active="stays" book=false wa=page.whatsapp_text %}
 <h1 class="sr-only">{{ page.title }}, {{ page.city }}</h1>
 <div class="framewrap">
   <div class="loading" id="bookloading">

@@ -6,6 +6,8 @@ window.GOISKANDAR = {
   bookingApp: "https://script.google.com/macros/s/AKfycbySowY3s5f_ut-8YdE1_FZcUr0Iawgpfy-uxY1AI_-lGfgVoINCvcoxRaUvY15hvUjW/exec"
 };
 
+document.documentElement.classList.add("js"); // lets the CSS collapse the phone menu only when this script runs
+
 (function () {
   var c = window.GOISKANDAR;
   function wa(text) {
@@ -37,6 +39,49 @@ window.GOISKANDAR = {
     }
     window.addEventListener("hashchange", fromHash);
     bar.hidden = false;
+    fromHash();
+  }
+
+  // Header: the phone menu, and marking the section you're in (Stays, Cars or Contact) on the homepage.
+  function setupNav() {
+    var head = document.querySelector("header.top"), btn = head && head.querySelector(".menu"), nav = document.getElementById("mainnav");
+    if (!btn || !nav) return;
+    var label = btn.querySelector(".lbl");
+    function setOpen(open) {
+      head.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      label.textContent = open ? "Close" : "Menu";
+    }
+    btn.addEventListener("click", function () { setOpen(!head.classList.contains("open")); });
+    nav.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && head.classList.contains("open")) { setOpen(false); btn.focus(); } });
+    document.addEventListener("click", function (e) { if (head.classList.contains("open") && !head.contains(e.target)) setOpen(false); });
+    window.addEventListener("resize", function () { if (window.innerWidth > 640) setOpen(false); });
+
+    if (location.pathname !== "/" && location.pathname !== "/index.html") return; // other pages mark their section in the HTML
+    var links = [].slice.call(nav.querySelectorAll("[data-nav]"));
+    var section = "", contactInView = false;
+    function mark() {
+      var k = contactInView ? "contact" : section;
+      links.forEach(function (a) {
+        var on = a.getAttribute("data-nav") === k;
+        a.classList.toggle("on", on);
+        if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+      });
+    }
+    function fromHash() { section = location.hash === "#stays" ? "stays" : location.hash === "#cars" ? "cars" : ""; mark(); }
+    window.addEventListener("hashchange", fromHash);
+    [].slice.call(document.querySelectorAll(".filter")).forEach(function (b) {
+      b.addEventListener("click", function () {
+        var f = b.getAttribute("data-filter");
+        section = f === "stay" ? "stays" : f === "car" ? "cars" : "";
+        mark();
+      });
+    });
+    var contact = document.getElementById("contact");
+    if (contact && window.IntersectionObserver) {
+      new IntersectionObserver(function (es) { contactInView = es[0].isIntersecting; mark(); }, { threshold: 0.3 }).observe(contact);
+    }
     fromHash();
   }
 
@@ -78,6 +123,7 @@ window.GOISKANDAR = {
     }
     warmBooking();
     setupFilters();
+    setupNav();
     var y = document.getElementById("year"); if (y) y.textContent = new Date().getFullYear();
   });
 })();
