@@ -21,13 +21,13 @@ if (location.hash === "#stays") location.replace("/stay/"); else if (location.ha
   <section class="hero">
     <img class="bg" src="/assets/mark.svg" alt="" aria-hidden="true">
     <div class="wrap">
-      <h1>Stays and cars, <em>handled.</em></h1>
-      <p class="lead">Self check-in city stays and family-size cars to hire. Book direct with our team, pay less than on the booking sites, and get replies day or night.</p>
-      <div class="ctas">
+      <h1 class="rise" style="--d:.05s">Stays and cars, <em>handled.</em></h1>
+      <p class="lead rise" style="--d:.75s">Self check-in city stays and family-size cars to hire. Book direct with our team, pay less than on the booking sites, and get replies day or night.</p>
+      <div class="ctas big rise" style="--d:.9s">
         <a class="btn gold" href="/stay/">Find a stay</a>
         <a class="btn line" href="/drive/">Hire a car</a>
       </div>
-      <div class="trust"><span>Less than the booking sites</span><span>Self check-in</span><span>Replies day or night</span></div>
+      <div class="trust rise" style="--d:1.05s"><span>Less than the booking sites</span><span>Self check-in</span><span>Replies day or night</span></div>
     </div>
   </section>
 
@@ -36,20 +36,20 @@ if (location.hash === "#stays") location.replace("/stay/"); else if (location.ha
       <h2>What are you booking?</h2>
       <div class="choices">
         {%- assign stay_cities = site.stays | map: "city" | uniq | join: " · " %}
-        <a class="choice" href="/stay/">
+        <a class="choice rise" style="--d:1.2s" href="/stay/">
           <span class="pic flat"><svg class="big" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8" /><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4" /><path d="M12 4v6" /><path d="M2 18h20" /></svg></span>
           <span class="body">
-            <span class="kicker">Stay · {{ stay_cities }}</span>
+            <span class="kicker">{{ stay_cities }}</span>
             <span class="t">Book a stay</span>
             <span class="d">Self check-in city apartments, cleaned and checked before you arrive.</span>
             <span class="btn gold">See stays</span>
           </span>
         </a>
         {%- assign car_cities = site.data.cars | map: "city" | uniq | join: " · " %}
-        <a class="choice" href="/drive/">
+        <a class="choice rise" style="--d:1.32s" href="/drive/">
           <span class="pic" style="background-image:url('/assets/turismo-front.jpg');background-position:center 60%" role="img" aria-label="Black SsangYong Turismo MPV"></span>
           <span class="body">
-            <span class="kicker">Drive · {{ car_cities }}</span>
+            <span class="kicker">{{ car_cities }}</span>
             <span class="t">Hire a car</span>
             <span class="d">Family-size cars with room for everyone and the luggage. Airport delivery available.</span>
             <span class="btn gold">See cars</span>

@@ -84,6 +84,26 @@ document.documentElement.classList.add("js"); // lets the CSS collapse the phone
     });
   }
 
+  // Hero mark: a gentle 3D tilt that follows the cursor. Mouse only, and off when the visitor prefers less motion.
+  function setupTilt() {
+    var hero = document.querySelector(".hero"), mark = hero && hero.querySelector(".bg");
+    if (!mark || !window.matchMedia || !matchMedia("(hover: hover) and (pointer: fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var raf = 0, x = 0, y = 0;
+    function draw() {
+      raf = 0;
+      mark.style.setProperty("--ry", (x * 10).toFixed(2) + "deg");
+      mark.style.setProperty("--rx", (-y * 8).toFixed(2) + "deg");
+      mark.style.setProperty("--tx", (x * 18).toFixed(1) + "px");
+      mark.style.setProperty("--ty", (y * 12).toFixed(1) + "px");
+    }
+    hero.addEventListener("pointermove", function (e) {
+      var r = hero.getBoundingClientRect();
+      x = (e.clientX - r.left) / r.width - .5; y = (e.clientY - r.top) / r.height - .5;
+      if (!raf) raf = requestAnimationFrame(draw);
+    });
+    hero.addEventListener("pointerleave", function () { x = 0; y = 0; if (!raf) raf = requestAnimationFrame(draw); });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll("[data-wa]").forEach(function (a) {
       var link = wa(a.getAttribute("data-wa"));
@@ -103,6 +123,7 @@ document.documentElement.classList.add("js"); // lets the CSS collapse the phone
       setTimeout(done, 30000); // never leave the skeleton over a form that has loaded without telling us
     }
     warmBooking();
+    setupTilt();
     setupFilters();
     setupNav();
     var y = document.getElementById("year"); if (y) y.textContent = new Date().getFullYear();

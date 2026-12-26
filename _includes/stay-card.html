@@ -6,7 +6,7 @@
   <div class="pic flat">Photos coming soon</div>
   {%- endif %}
   <div class="body">
-    <div class="kicker">Stay · {{ s.city }}{% if s.area %} · {{ s.area }}{% endif %}</div>
+    <div class="kicker">{{ s.city }}{% if s.area %} · {{ s.area }}{% endif %}</div>
     <h3><a class="cardlink" href="{{ s.url }}">{{ s.title }}</a></h3>
     <p>{{ s.summary }}</p>
     <div class="chips">{% for c in s.chips %}<span class="chip">{{ c }}</span>{% endfor %}</div>

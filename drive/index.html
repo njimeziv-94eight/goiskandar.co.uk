@@ -19,15 +19,14 @@ og_image_alt: SsangYong Turismo MPV for hire in Acton, London W3. 7 seats, 6 lar
 <main>
   <section class="pagehead">
     <div class="wrap">
-      <div class="kicker">Drive</div>
-      <h1>Hire a car, <em>sorted.</em></h1>
-      <p class="lead">Family-size cars with room for everyone and the luggage. Collect in Acton, or have it waiting for you at the airport.</p>
+      <h1 class="rise" style="--d:.05s">Hire a car, <em>sorted.</em></h1>
+      <p class="lead rise" style="--d:.6s">Family-size cars with room for everyone and the luggage. Collect in Acton, or have it waiting for you at the airport.</p>
     </div>
   </section>
 
   <section class="listings" id="cars">
     <div class="wrap">
-      <div class="cards">
+      <div class="cards rise" style="--d:.8s">
         {%- for c in site.data.cars %}
         {% include car-card.html car=c %}
         {%- endfor %}

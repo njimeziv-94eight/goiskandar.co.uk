@@ -17,9 +17,8 @@ og_image_alt: Kings Dock Mill Apartment, Liverpool. Two bedrooms, sleeps 4, priv
 <main>
   <section class="pagehead">
     <div class="wrap">
-      <div class="kicker">Stay</div>
-      <h1>Book a stay, <em>direct.</em></h1>
-      <p class="lead">Self check-in city apartments, cleaned with a photo checklist before every guest. Pay less than on the booking sites and get replies day or night.</p>
+      <h1 class="rise" style="--d:.05s">Book a stay, <em>direct.</em></h1>
+      <p class="lead rise" style="--d:.6s">Self check-in city apartments, cleaned with a photo checklist before every guest. Pay less than on the booking sites and get replies day or night.</p>
     </div>
   </section>
 
@@ -34,7 +33,7 @@ og_image_alt: Kings Dock Mill Apartment, Liverpool. Two bedrooms, sleeps 4, priv
         {%- endfor %}
       </div>
       {%- endif %}
-      <div class="cards">
+      <div class="cards rise" style="--d:.8s">
         {%- for s in site.stays %}
         {% include stay-card.html stay=s %}
         {%- endfor %}

@@ -191,3 +191,36 @@ footer .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:
 .choice .body .btn { margin-top:12px; }
 @media (max-width:640px) { .pagehead { padding:32px 0 0; } .choice .t { font-size:24px; } }
 @media (prefers-reduced-motion:reduce) { .choice { transition:none; } }
+
+/* Polish: more room to breathe, a bigger main call to action, grain on flat fills,
+   a staggered entrance that lingers on the headline, and a cursor-led tilt on the hero mark. */
+section { padding:56px 0; }
+.pagehead { padding:64px 0 8px; }
+.hero { padding:72px 0 56px; }
+.hero p.lead, .pagehead .lead { line-height:1.65; }
+section p.sub { margin-bottom:28px; }
+.cards, .choices { gap:24px; }
+.card .body, .choice .body { gap:12px; }
+.hero .ctas.big .btn { min-height:58px; padding:16px 30px; font-size:18px; border-radius:16px; }
+.hero .ctas.big .btn.gold { box-shadow:var(--shadow-on-plum); }
+/* Grain: a tiny noise tile laid over flat gradient fills so they read as printed, not digital. */
+.pic.flat, .hero { position:relative; isolation:isolate; }
+.pic.flat::after, .hero::after { content:""; position:absolute; inset:0; pointer-events:none; z-index:0; opacity:.07; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.pic.flat > *, .hero > .wrap { position:relative; z-index:1; }
+/* Hero mark: tilts in 3D with the cursor (script in config.js). It fades as one flattened image. */
+.hero { perspective:900px; }
+.hero .bg { transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translate3d(var(--tx,0px),var(--ty,0px),0); transition:transform .5s cubic-bezier(.22,1,.36,1); will-change:transform; z-index:0; }
+/* Entrance: headline first and held, then the rest follows in turn. */
+@media (prefers-reduced-motion:no-preference) {
+  .rise { opacity:0; transform:translateY(14px); animation:rise .7s cubic-bezier(.22,1,.36,1) forwards; animation-delay:var(--d,0s); }
+  .hero h1.rise { animation-duration:1s; }
+  @keyframes rise { to { opacity:1; transform:none; } }
+}
+@media (max-width:640px) {
+  section { padding:40px 0; }
+  .hero { padding:48px 0 40px; }
+  .pagehead { padding:44px 0 0; }
+  .hero .ctas.big .btn { min-height:54px; padding:14px 24px; font-size:17px; }
+}
+@media (prefers-reduced-motion:reduce) { .hero .bg { transition:none; transform:none; } }
