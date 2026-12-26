@@ -10,9 +10,7 @@
     <h3><a class="cardlink" href="{{ s.url }}">{{ s.title }}</a></h3>
     <p>{{ s.summary }}</p>
     <div class="chips">{% for c in s.chips %}<span class="chip">{{ c }}</span>{% endfor %}</div>
-    {%- if s.price_from %}
-    <p class="price">From <b>£{{ s.price_from }}</b> a night</p>
-    {%- endif %}
+    <p class="price">See the full price for your dates before you book</p>
     <div class="actions">
       <a class="btn gold" href="{{ s.url }}">Check dates and book</a>
       <a class="btn wa hide" data-wa="{{ s.whatsapp_text | default: 'Hi, I have a question about a stay' | escape }}" href="#">WhatsApp us</a>
