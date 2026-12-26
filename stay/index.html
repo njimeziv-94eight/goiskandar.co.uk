@@ -1,0 +1,51 @@
+---
+page_title: Book a stay direct | GoIskandar
+description: Self check-in city apartments from Iskandar Travel & Tours UK. Book direct for less than the booking sites, with replies day or night.
+share_title: Stays | Book direct with GoIskandar
+share_description: Self check-in city apartments, cleaned and checked before every guest. Book direct and pay less.
+og_image: /assets/og-liverpool.jpg
+og_image_alt: Kings Dock Mill Apartment, Liverpool. Two bedrooms, sleeps 4, private balcony. Book direct with GoIskandar.
+---
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+{% include head.html %}
+</head>
+<body>
+{% include header.html active="stay" %}
+
+<main>
+  <section class="pagehead">
+    <div class="wrap">
+      <div class="kicker">Stay</div>
+      <h1>Book a stay, <em>direct.</em></h1>
+      <p class="lead">Self check-in city apartments, cleaned with a photo checklist before every guest. Pay less than on the booking sites and get replies day or night.</p>
+    </div>
+  </section>
+
+  <section class="listings">
+    <div class="wrap">
+      {%- assign cities = site.stays | map: "city" | uniq | sort %}
+      {%- if cities.size > 1 %}
+      <div class="filters" role="group" aria-label="Show stays in" hidden>
+        <button type="button" class="filter" data-filter="all" aria-pressed="true">All cities</button>
+        {%- for city in cities %}
+        <button type="button" class="filter" data-filter="city:{{ city | escape }}" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg>{{ city }}</button>
+        {%- endfor %}
+      </div>
+      {%- endif %}
+      <div class="cards">
+        {%- for s in site.stays %}
+        {% include stay-card.html stay=s %}
+        {%- endfor %}
+      </div>
+      <p class="empty" hidden>Nothing here yet. Try another city.</p>
+      <p class="cross">Need a car for the trip too? <a href="/drive/">See our cars</a></p>
+    </div>
+  </section>
+</main>
+
+{% include contact.html wa="Hi, I have a question about a stay" subject="Question about a stay" %}
+{% include footer.html %}
+</body>
+</html>

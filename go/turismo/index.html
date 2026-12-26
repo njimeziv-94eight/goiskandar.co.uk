@@ -1,0 +1,20 @@
+---
+# Booking link for the Turismo: goiskandar.co.uk/go/turismo/ forwards to its Turo listing.
+# The Turo address itself lives in _data/cars.yml (turo_url), so change it there, not here.
+car: turismo
+---
+{%- assign c = site.data.cars | where: "slug", page.car | first -%}
+{%- assign dest = c.turo_url | default: "/drive/" -%}
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Taking you to Turo to book the {{ c.name }} | GoIskandar</title>
+<meta http-equiv="refresh" content="0; url={{ dest }}">
+<script>location.replace({{ dest | jsonify }});</script>
+<style>body{margin:0;background:#1C0F2B;color:#F5F2EA;font:500 17px/1.55 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}main{max-width:560px;margin:0 auto;padding:64px 20px}a{color:#F2C94C;font-weight:700;text-underline-offset:3px}:focus-visible{outline:3px solid #F2C94C;outline-offset:3px}</style>
+</head>
+<body><main><p>Taking you to Turo to book the {{ c.name }}…</p><p>If nothing happens, <a href="{{ dest }}">open the Turo listing</a>.</p></main></body>
+</html>

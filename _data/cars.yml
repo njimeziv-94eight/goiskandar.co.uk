@@ -1,6 +1,10 @@
 # Cars for hire. Add a new car by copying a block below.
-# turo_url: the car's Turo listing. Leave it empty and the card shows "Ask about dates" (email) instead.
+# slug: short name for the car's booking link, goiskandar.co.uk/go/<slug>/ (add a matching go/<slug>/index.html).
+# turo_url: the car's Turo listing. The site's buttons point to /go/<slug>/, which forwards here,
+#   so if the Turo link ever changes you only change it in this one place.
+#   Leave it empty and the card shows "Ask about dates" (email) instead.
 - name: SsangYong Turismo MPV
+  slug: turismo
   city: London
   area: Acton W3
   photo: /assets/turismo-front.jpg
@@ -8,4 +12,4 @@
   photo_alt: Black SsangYong Turismo MPV
   summary: Room for the whole family and the luggage. Collect in Acton, or have it waiting for you at Heathrow, Gatwick or London City.
   chips: [Family MPV, Big boot, Airport delivery, 5-day minimum for airports]
-  turo_url: ""
+  turo_url: "https://turo.com/gb/en/car-rental/united-kingdom/london/ssangyong/turismo/4006040"

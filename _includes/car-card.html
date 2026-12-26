@@ -10,9 +10,12 @@
     <h3>{{ c.name }}</h3>
     <p>{{ c.summary }}</p>
     <div class="chips">{% for t in c.chips %}<span class="chip">{{ t }}</span>{% endfor %}</div>
+    {%- if c.turo_url and c.turo_url != "" %}
+    <p class="note">Booking, payment and cover are handled securely by Turo.</p>
+    {%- endif %}
     <div class="actions">
       {%- if c.turo_url and c.turo_url != "" %}
-      <a class="btn gold" href="{{ c.turo_url }}" target="_blank" rel="noopener">Book on Turo</a>
+      <a class="btn gold" href="/go/{{ c.slug }}/" rel="nofollow">Book on Turo</a>
       {%- else %}
       <a class="btn gold" data-email="{{ c.name }} hire enquiry" href="mailto:stay@goiskandar.co.uk">Ask about dates</a>
       {%- endif %}

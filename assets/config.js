@@ -16,7 +16,7 @@ document.documentElement.classList.add("js"); // lets the CSS collapse the phone
     if (n[0] === "+") n = n.slice(1); else if (n.indexOf("00") === 0) n = n.slice(2); else if (n[0] === "0") n = "44" + n.slice(1);
     return "https://wa.me/" + n + (text ? "?text=" + encodeURIComponent(text) : "");
   }
-  // Listing filters on the homepage: All / Stays / Cars / each city.
+  // Listing filters on the Stay page: All / each city (shown only when there is more than one city).
   function setupFilters() {
     var bar = document.querySelector(".filters");
     if (!bar) return;
@@ -33,16 +33,10 @@ document.documentElement.classList.add("js"); // lets the CSS collapse the phone
       if (empty) empty.hidden = shown > 0;
     }
     buttons.forEach(function (b) { b.addEventListener("click", function () { apply(b.getAttribute("data-filter")); }); });
-    function fromHash() {
-      if (location.hash === "#stays") apply("stay");
-      else if (location.hash === "#cars") apply("car");
-    }
-    window.addEventListener("hashchange", fromHash);
     bar.hidden = false;
-    fromHash();
   }
 
-  // Header: the phone menu, and marking the section you're in (Stays, Cars or Contact) on the homepage.
+  // Header: the phone menu, and marking Contact while the contact box is on screen.
   function setupNav() {
     var head = document.querySelector("header.top"), btn = head && head.querySelector(".menu"), nav = document.getElementById("mainnav");
     if (!btn || !nav) return;
@@ -58,37 +52,24 @@ document.documentElement.classList.add("js"); // lets the CSS collapse the phone
     document.addEventListener("click", function (e) { if (head.classList.contains("open") && !head.contains(e.target)) setOpen(false); });
     window.addEventListener("resize", function () { if (window.innerWidth > 640) setOpen(false); });
 
-    if (location.pathname !== "/" && location.pathname !== "/index.html") return; // other pages mark their section in the HTML
-    var links = [].slice.call(nav.querySelectorAll("[data-nav]"));
-    var section = "", contactInView = false;
-    function mark() {
-      var k = contactInView ? "contact" : section;
-      links.forEach(function (a) {
-        var on = a.getAttribute("data-nav") === k;
-        a.classList.toggle("on", on);
-        if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
-      });
+    // While the contact box is on screen, mark Contact; otherwise the page's own section (set in the HTML) stays marked.
+    var contactLink = nav.querySelector('[data-nav="contact"]'), contact = document.getElementById("contact");
+    var own = nav.querySelector("a.on:not([data-nav='contact'])");
+    if (contactLink && contact && window.IntersectionObserver) {
+      new IntersectionObserver(function (es) {
+        var on = es[0].isIntersecting;
+        contactLink.classList.toggle("on", on);
+        if (on) contactLink.setAttribute("aria-current", "true"); else contactLink.removeAttribute("aria-current");
+        if (own) { own.classList.toggle("on", !on); if (on) own.removeAttribute("aria-current"); else own.setAttribute("aria-current", "true"); }
+      }, { threshold: 0.3 }).observe(contact);
     }
-    function fromHash() { section = location.hash === "#stays" ? "stays" : location.hash === "#cars" ? "cars" : ""; mark(); }
-    window.addEventListener("hashchange", fromHash);
-    [].slice.call(document.querySelectorAll(".filter")).forEach(function (b) {
-      b.addEventListener("click", function () {
-        var f = b.getAttribute("data-filter");
-        section = f === "stay" ? "stays" : f === "car" ? "cars" : "";
-        mark();
-      });
-    });
-    var contact = document.getElementById("contact");
-    if (contact && window.IntersectionObserver) {
-      new IntersectionObserver(function (es) { contactInView = es[0].isIntersecting; mark(); }, { threshold: 0.3 }).observe(contact);
-    }
-    fromHash();
   }
 
   // Wakes each stay's booking app in the background on the homepage, so its page opens faster.
   // Google's booking app can take several seconds to start when nobody has used it for a while.
   function warmBooking() {
     var urls = [].slice.call(document.querySelectorAll("[data-booking]")).map(function (e) { return e.getAttribute("data-booking"); })
+      .concat(document.querySelector('a.choice[href="/stay/"]') ? [c.bookingApp] : [])
       .filter(function (u, i, a) { return u && a.indexOf(u) === i; });
     if (!urls.length || !window.fetch) return;
     var go = function () { urls.forEach(function (u) { fetch(u + "?embed=1", { mode: "no-cors", credentials: "omit" }).catch(function () {}); }); };

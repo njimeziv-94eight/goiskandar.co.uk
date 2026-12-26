@@ -1,0 +1,41 @@
+---
+page_title: Hire a family car or MPV in London | GoIskandar
+description: Hire a 7-seat SsangYong Turismo MPV from Acton, London W3, or have it delivered to Heathrow, Gatwick or London City. Book securely on Turo.
+share_title: Drive | Family car hire with GoIskandar
+share_description: Room for the whole family and the luggage. Collect in Acton or have it waiting at the airport. Book on Turo.
+---
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+{% include head.html %}
+</head>
+<body>
+{%- assign first_car = site.data.cars | first %}
+{%- if first_car.turo_url and first_car.turo_url != "" %}{% assign book = "/go/" | append: first_car.slug | append: "/" %}{% else %}{% assign book = "#cars" %}{% endif %}
+{% include header.html active="drive" book_href=book book_label="Book on Turo" %}
+
+<main>
+  <section class="pagehead">
+    <div class="wrap">
+      <div class="kicker">Drive</div>
+      <h1>Hire a car, <em>sorted.</em></h1>
+      <p class="lead">Family-size cars with room for everyone and the luggage. Collect in Acton, or have it waiting for you at the airport.</p>
+    </div>
+  </section>
+
+  <section class="listings" id="cars">
+    <div class="wrap">
+      <div class="cards">
+        {%- for c in site.data.cars %}
+        {% include car-card.html car=c %}
+        {%- endfor %}
+      </div>
+      <p class="cross">Staying over? <a href="/stay/">See our stays</a></p>
+    </div>
+  </section>
+</main>
+
+{% include contact.html wa="Hi, I have a question about hiring a car" subject="Car hire question" %}
+{% include footer.html %}
+</body>
+</html>
